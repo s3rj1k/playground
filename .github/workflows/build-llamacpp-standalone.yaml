@@ -15,7 +15,6 @@ on:
         type: choice
         options:
           - git@github.com:ggml-org/llama.cpp.git
-          - git@github.com:PrismML-Eng/llama.cpp.git
       llamacpp_ref:
         description: "Branch, tag, or commit SHA to build (empty = repo default branch)"
         required: false
@@ -54,7 +53,7 @@ jobs:
         with:
           node-version: "24"
           cache: "npm"
-          cache-dependency-path: "llama.cpp/tools/ui/package-lock.json"
+          cache-dependency-path: "llama.cpp/ui/**/package-lock.json"
 
       - name: Install GCC 14
         run: |
@@ -79,6 +78,7 @@ jobs:
             -DLLAMA_BUILD_EXAMPLES=OFF \
             -DLLAMA_BUILD_APP=ON \
             -DLLAMA_LLGUIDANCE=ON \
+            -DLLAMA_BUILD_UI=ON \
             -DLLAMA_USE_PREBUILT_UI=OFF \
             -DGGML_LTO=ON \
             -DGGML_NATIVE=OFF \
