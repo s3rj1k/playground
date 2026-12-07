@@ -27,7 +27,8 @@ concurrency:
 
 jobs:
   build-linux-avx512:
-    runs-on: ubuntu-latest
+    # Pinned for glibc 2.39: the binary must run on Debian 13 (glibc 2.41).
+    runs-on: ubuntu-24.04
 
     permissions:
       contents: read
